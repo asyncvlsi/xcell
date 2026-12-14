@@ -1324,7 +1324,7 @@ int Cell::_run_input_cap ()
     }
   }
 
-  fprintf (sfp, ".tran 0.1p %gp\n",
+  fprintf (sfp, ".tran 0.1p %.0fp\n",
 	   _num_inputs * ((1 << (_num_inputs-1))) * period + period);
   
   if (is_hspice()) {
@@ -2266,10 +2266,10 @@ int Cell::_run_dynamic ()
       /* 
 	 1. measure delay : 50% input to 50% output 
       */
-      fprintf (sfp, ".measure tran delay_%d_%d trig V(p%d) VAL=%g TD=%gp CROSS=1 targ V(p%d) VAL=%g %s=1\n", j, ns, _get_input_pin (dyn[j].in_id), vdd*0.5,
+      fprintf (sfp, ".measure tran delay_%d_%d trig V(p%d) VAL=%g TD=%.0fp CROSS=1 targ V(p%d) VAL=%g %s=1\n", j, ns, _get_input_pin (dyn[j].in_id), vdd*0.5,
 	       off, _get_output_pin (dyn[j].out_id), vdd*0.5, rise_or_fall);
 
-      fprintf (sfp, ".measure tran negdelay_%d_%d trig V(p%d) VAL=%g TD=%gp CROSS=1 targ V(p%d) VAL=%g\n", j, ns, _get_output_pin (dyn[j].out_id), vdd*0.5,
+      fprintf (sfp, ".measure tran negdelay_%d_%d trig V(p%d) VAL=%g TD=%.0fp CROSS=1 targ V(p%d) VAL=%g\n", j, ns, _get_output_pin (dyn[j].out_id), vdd*0.5,
 	       off, _get_input_pin (dyn[j].in_id), vdd*0.5);
 
       /*
@@ -2283,13 +2283,13 @@ int Cell::_run_dynamic ()
 	st = vdd*config_get_real("xcell.waveform.fall_high")/100.0;
 	end = vdd*config_get_real("xcell.waveform.fall_low")/100.0;
       }
-      fprintf (sfp, ".measure tran transit_%d_%d trig V(p%d) VAL=%g TD=%gp CROSS=1 targ V(p%d) VAL=%g %s=1\n", j, ns, _get_output_pin (dyn[j].out_id), st, off,
+      fprintf (sfp, ".measure tran transit_%d_%d trig V(p%d) VAL=%g TD=%.0fp CROSS=1 targ V(p%d) VAL=%g %s=1\n", j, ns, _get_output_pin (dyn[j].out_id), st, off,
 	       _get_output_pin (dyn[j].out_id), end, rise_or_fall);
       
       /*
 	3. Measure internal power
       */
-      fprintf (sfp, ".measure tran intpow_%d_%d avg i(Vv1) from %gp to %gp\n",
+      fprintf (sfp, ".measure tran intpow_%d_%d avg i(Vv1) from %.0fp to %.0fp\n",
 	       j, ns, off, off + window);
 
 
